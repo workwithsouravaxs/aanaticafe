@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { Sparkles } from "lucide-react";
+import { prefixPath } from "@/utils/basePath";
+
 
 interface FavoriteItem {
   id: string;
@@ -94,7 +96,7 @@ export default function BestSellers() {
               {/* Product Image */}
               <div className="relative h-64 w-full">
                 <Image
-                  src={item.image}
+                  src={prefixPath(item.image)}
                   alt={item.name}
                   fill
                   sizes="(max-width: 640px) 100vw, 450px"

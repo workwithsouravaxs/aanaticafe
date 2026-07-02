@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { prefixPath } from "@/utils/basePath";
+
 
 interface StoryItem {
   id: string;
@@ -81,7 +83,7 @@ export default function SignatureExperience() {
               {/* Image Container with premium frame */}
               <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden shadow-md border-4 border-soft-beige">
                 <Image
-                  src={item.image}
+                  src={prefixPath(item.image)}
                   alt={item.title}
                   fill
                   sizes="(max-width: 640px) 100vw, 450px"

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, MapPin, Coffee } from "lucide-react";
 import Image from "next/image";
+import { prefixPath } from "@/utils/basePath";
 
 
 export default function Hero() {
@@ -18,11 +19,12 @@ export default function Hero() {
       {/* Background Image with warm overlay */}
       <div className="absolute inset-0 scale-105 transition-transform duration-1000">
         <Image
-          src="/images/hero_ambient.png"
+          src={prefixPath("/images/hero_ambient.png")}
           alt="Aanati Cafe Ambient"
           fill
           priority
           className="object-cover"
+
         />
       </div>
       

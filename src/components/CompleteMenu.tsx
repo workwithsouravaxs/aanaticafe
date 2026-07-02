@@ -4,6 +4,8 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { Award } from "lucide-react";
+import { prefixPath } from "@/utils/basePath";
+
 
 interface MenuItem {
   id: string;
@@ -440,7 +442,7 @@ export default function CompleteMenu() {
                 {/* Circular / Rounded Square Thumbnail */}
                 <div className="relative w-20 h-20 rounded-xl overflow-hidden shadow-xs bg-cream flex-shrink-0 border border-walnut/5">
                   <Image
-                    src={item.image}
+                    src={prefixPath(item.image)}
                     alt={item.name}
                     fill
                     sizes="80px"

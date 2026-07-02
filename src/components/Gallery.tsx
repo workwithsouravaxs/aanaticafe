@@ -4,6 +4,8 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { X, ZoomIn } from "lucide-react";
+import { prefixPath } from "@/utils/basePath";
+
 
 interface GalleryItem {
   id: string;
@@ -155,7 +157,7 @@ export default function Gallery() {
                 {/* Photo */}
                 <div className={`relative ${item.aspect} w-full`}>
                   <Image
-                    src={item.image}
+                    src={prefixPath(item.image)}
                     alt={item.title}
                     fill
                     sizes="(max-width: 640px) 50vw, 220px"
@@ -204,7 +206,7 @@ export default function Gallery() {
               onClick={(e) => e.stopPropagation()}
             >
               <Image
-                src={selectedImage}
+                src={prefixPath(selectedImage)}
                 alt="Selected Cafe Corner"
                 fill
                 className="object-cover"
