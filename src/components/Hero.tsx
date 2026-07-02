@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import { ArrowDown, MapPin, Coffee } from "lucide-react";
+import Image from "next/image";
+
 
 export default function Hero() {
   const scrollToSection = (id: string) => {
@@ -14,12 +16,15 @@ export default function Hero() {
   return (
     <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden paper-texture">
       {/* Background Image with warm overlay */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105"
-        style={{ 
-          backgroundImage: "url('/images/hero_ambient.png')",
-        }}
-      />
+      <div className="absolute inset-0 scale-105 transition-transform duration-1000">
+        <Image
+          src="/images/hero_ambient.png"
+          alt="Aanati Cafe Ambient"
+          fill
+          priority
+          className="object-cover"
+        />
+      </div>
       
       {/* Subtle overlay - walnut tint gradient */}
       <div className="absolute inset-0 bg-gradient-to-b from-walnut/70 via-walnut/50 to-walnut/80" />
